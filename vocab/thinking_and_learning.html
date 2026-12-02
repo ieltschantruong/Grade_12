@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 12 | Thinking &amp; Learning Vocab</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Theme: Lavender Mist & Peach Cream */
+            --primary: #d4688c; /* Rose */
+            --primary-light: #fde8ef; 
+            --primary-hover: #b9527a; 
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --bg-body: #fffafb; 
+            --card-bg: #ffffff;
+            --accent: #3f8d6f; /* Sage */
+            --accent-light: #e4f4ec; 
+            --border: #f4c6d6;
+            --badge-bg: #e4f4ec; 
+            --badge-text: #2f6b4f; 
+            --success: #4f86c6; /* Sky blue for translation */
+            
+            --font-headings: 'Cormorant Garamond', serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-cursive: 'Caveat', cursive;
+            --font-ipa: Arial, Helvetica, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-body); }
+
+        body { background: linear-gradient(180deg,#fff0f4 0%,#fffafb 280px); background-color: var(--bg-body); color: var(--text-main); line-height: 1.6; padding-bottom: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+        
+        .header-banner { background-color: var(--card-bg); color: var(--text-main); text-align: center; padding: 1.2rem; font-weight: 600; font-size: 1.1rem; letter-spacing: 0.15em; width: 100%; border-bottom: 2px solid var(--primary); margin-bottom: 2.5rem; text-transform: uppercase; font-family: var(--font-headings); }
+
+        header { text-align: center; margin-bottom: 2rem; }
+        h1 { color: var(--primary); font-size: 3rem; margin-bottom: 0.5rem; font-weight: 700; font-family: var(--font-headings); letter-spacing: 0.02em;}
+        .subtitle { color: var(--text-muted); font-size: 1.15rem; font-weight: 400; letter-spacing: 0.05em; }
+
+        .filter-controls { display: flex; justify-content: center; gap: 0.8rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .filter-btn { padding: 0.6rem 1.4rem; font-size: 0.95rem; font-weight: 500; background: var(--card-bg); color: var(--primary); border: 1px solid var(--border); border-radius: 50px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.02);}
+        .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 4px 12px rgba(212, 104, 140, 0.25); }
+        .filter-btn:hover:not(.active) { background: var(--primary-light); border-color: var(--primary); }
+
+        .search-container { text-align: center; margin-bottom: 1.5rem; width: 100%; display: flex; justify-content: center; padding: 0 1rem; }
+        .search-input { padding: 0.9rem 1.8rem; width: 100%; max-width: 500px; border: 2px solid var(--border); border-radius: 50px; font-size: 1.05rem; color: var(--text-main); outline: none; transition: all 0.3s ease; box-shadow: 0 4px 10px rgba(0,0,0,0.03); background: var(--card-bg); font-family: var(--font-body); }
+        .search-input:focus { border-color: var(--primary); box-shadow: 0 6px 20px rgba(212, 104, 140, 0.15); }
+
+        .view-controls { display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; }
+        .view-btn { padding: 0.75rem 1.5rem; font-size: 1rem; font-weight: 500; background: var(--card-bg); color: var(--text-muted); border: 1px solid #e2e8f0; border-radius: 50px; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; gap: 0.5rem; }
+        .view-btn.active { background: var(--accent); color: white; border-color: var(--accent); box-shadow: 0 4px 12px rgba(63, 141, 111, 0.25); }
+        .view-btn:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+        #grid-view { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 2rem; }
+        .vocab-card { background-color: var(--card-bg); border-radius: 20px; padding: 2rem; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03); border: 1px solid #f1f5f9; transition: transform 0.3s ease, box-shadow 0.3s ease; display: flex; flex-direction: column; }
+        .vocab-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(212, 104, 140, 0.1); border-color: var(--border); }
+        .vocab-card.hidden { display: none; }
+        
+        .word-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+        .word-main { display: flex; align-items: center; gap: 0.8rem; }
+        .word { font-size: 1.8rem; font-weight: 700; color: var(--primary); text-transform: capitalize; font-family: var(--font-headings); }
+        
+        .audio-btn { background: var(--primary-light); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; transition: all 0.2s ease; color: var(--primary); }
+        .audio-btn:hover { transform: scale(1.1); background-color: var(--primary); color: white; box-shadow: 0 4px 10px rgba(212, 104, 140, 0.3); }
+        
+        .meta-info { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; }
+        .phonetic { font-size: 1.05rem; color: var(--text-muted); font-style: italic; font-family: var(--font-ipa); letter-spacing: 0.02em; }
+        
+        /* Structure/Families */
+        .structure-container { margin: 0.5rem 0 1.2rem 0; padding: 1rem; background: var(--bg-body); border-radius: 12px; border: 1px dashed var(--primary); }
+        .structure-label { display: block; font-weight: 600; color: var(--accent); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; }
+        .structure-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .structure-tag { background: var(--card-bg); color: var(--primary); padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.85rem; font-weight: 500; border: 1px solid var(--border); box-shadow: 0 2px 4px rgba(0,0,0,0.02); line-height: 1.2;}
+
+        .topic-tag { font-size: 0.75rem; color: var(--badge-text); background: var(--badge-bg); padding: 0.4rem 1rem; border-radius: 20px; font-weight: 600; margin-bottom: 1.2rem; display: inline-block; text-transform: uppercase; letter-spacing: 0.1em;}
+        
+        .definition { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-main); font-weight: 400; }
+        .definition strong { color: var(--primary); font-weight: 600;}
+        .translation { font-size: 1.05rem; color: var(--success); margin-bottom: 1.5rem; font-weight: 500; }
+
+        .example-box { background-color: var(--accent-light); padding: 1.5rem; border-radius: 16px; margin-top: auto; position: relative;}
+        .example-box::before { content: ''; position: absolute; left: 0; top: 10%; bottom: 10%; width: 4px; background-color: var(--accent); border-radius: 0 4px 4px 0;}
+        .example-box span { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 0.5rem; font-weight: 600; }
+        
+        /* VERY LARGE CURSIVE FONT FOR EXAMPLES */
+        .example-text { font-family: var(--font-cursive); font-size: 3rem; color: #a63a66; line-height: 1.2; font-weight: 700;}
+
+        #flashcard-view { display: none; flex-direction: column; align-items: center; width: 100%; }
+        .flashcard-scene { width: 100%; max-width: 750px; height: 600px; perspective: 1000px; cursor: pointer; margin-bottom: 2.5rem; }
+        .flashcard-inner { width: 100%; height: 100%; position: relative; transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; }
+        .flashcard-scene.is-flipped .flashcard-inner { transform: rotateY(180deg); }
+        .flashcard-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 30px; box-shadow: 0 20px 40px rgba(212, 104, 140, 0.1); border: 1px solid var(--border); background: var(--card-bg); padding: 3.5rem; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow-y: auto; }
+        
+        .flashcard-front { text-align: center; }
+        .flashcard-front .word { font-size: 4rem; margin-bottom: 1.2rem; color: var(--primary); font-weight: 700; font-family: var(--font-headings);}
+        .flashcard-front .meta-row { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1rem; }
+        .flashcard-front .audio-btn { width: 55px; height: 55px; }
+        .flashcard-front .audio-btn svg { width: 28px; height: 28px; }
+        .flashcard-front .phonetic { font-size: 1.5rem; color: var(--text-muted); font-style: italic; font-family: var(--font-ipa); }
+        
+        .flashcard-back { transform: rotateY(180deg); background: var(--bg-body); align-items: flex-start; text-align: left; }
+        .flashcard-back h3 { color: var(--primary); font-size: 1.3rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; font-family: var(--font-headings); }
+        .flashcard-back .definition { font-size: 1.3rem; margin-bottom: 0.8rem; color: var(--text-main); font-weight: 400;}
+        .flashcard-back .translation { font-size: 1.2rem; margin-bottom: 2rem; color: var(--success); font-weight: 500;}
+        .flashcard-back .example-box { width: 100%; padding: 1.5rem; border-radius: 16px; }
+        
+        .flashcard-hint { position: absolute; bottom: 1.5rem; font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 500; }
+
+        .flashcard-controls { display: flex; align-items: center; gap: 1.5rem; background: var(--card-bg); padding: 1.2rem 3rem; border-radius: 50px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border: 1px solid #f1f5f9; }
+        .fc-btn { background: none; border: none; color: var(--primary); font-size: 1.1rem; font-weight: 600; cursor: pointer; padding: 0.8rem 1.8rem; border-radius: 25px; transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem; }
+        .fc-btn:hover:not(:disabled) { background: var(--primary-light); color: var(--primary-hover); transform: translateY(-2px);}
+        .fc-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none;}
+        .fc-counter { font-weight: 600; font-size: 1.3rem; color: var(--accent); min-width: 90px; text-align: center; font-family: var(--font-headings); letter-spacing: 0.05em;}
+
+        @media (max-width: 768px) { 
+            h1 { font-size: 2.2rem; } 
+            #grid-view { grid-template-columns: 1fr; } 
+            .flashcard-scene { height: 650px; } 
+            .flashcard-front .word { font-size: 3rem; } 
+            .flashcard-back .definition { font-size: 1.15rem; }
+            .flashcard-face { padding: 2rem; }
+            .example-text { font-size: 2.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header-banner">Grade 12 | Chan Truong</div>
+
+<div class="container">
+    <header>
+        <h1>Thinking &amp; Learning</h1>
+        <p class="subtitle">Vocabulary · Attitudes, Reasoning, Study &amp; Expressions</p>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="search-input" class="search-input" placeholder="🔍 Search vocabulary or meaning..." onkeyup="applyFilters()">
+    </div>
+
+    <div class="filter-controls" id="topic-filters"></div>
+
+    <div class="view-controls">
+        <button class="view-btn active" id="btn-grid" onclick="switchView('grid')">📄 List View</button>
+        <button class="view-btn" id="btn-flashcards" onclick="switchView('flashcards')">🗂️ Flashcards</button>
+    </div>
+
+    <div id="flashcard-view">
+        <div class="flashcard-scene" id="flashcard-scene" onclick="flipCard()">
+            <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                    <h2 class="word" id="fc-word">Word</h2>
+                    <div class="meta-row">
+                        <span class="phonetic" id="fc-phonetic">/wɜːd/</span>
+                        <button class="audio-btn" id="fc-audio" onclick="playAudioFromCard(event)" title="Listen to pronunciation">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                        </button>
+                    </div>
+                    <div id="fc-forms-container" style="width: 100%; display: flex; justify-content: center;"></div>
+                    <span class="topic-tag" id="fc-topic" style="margin-top: 1rem;">Topic</span>
+                    <span class="flashcard-hint">Click card to flip</span>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                    <h3>Meaning</h3>
+                    <p class="definition" id="fc-definition">Definition goes here.</p>
+                    <p class="translation" id="fc-translation">Vietnamese goes here.</p>
+                    <div id="fc-example-container" style="width: 100%; margin-top: 1.5rem;">
+                        <!-- Examples injected here -->
+                    </div>
+                    <span class="flashcard-hint" style="left: 50%; transform: translateX(-50%);">Click card to flip back</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard-controls">
+            <button class="fc-btn" id="fc-prev" onclick="prevCard()">◀ Prev</button>
+            <span class="fc-counter" id="fc-counter">1 / X</span>
+            <button class="fc-btn" id="fc-next" onclick="nextCard()">Next ▶</button>
+            <div style="width: 2px; height: 24px; background: var(--border); margin: 0 0.5rem;"></div>
+            <button class="fc-btn" onclick="shuffleCards()" title="Shuffle Order">🔀</button>
+        </div>
+    </div>
+
+    <main id="grid-view">
+        <!-- Injected via JavaScript -->
+    </main>
+</div>
+
+<script>
+    // ---------------------------------------------------------
+    // Vocabulary Bank (Grade 12 Reading Vocab)
+    // ---------------------------------------------------------
+    const vocabBank = [
+ {
+  "topic": "Attitudes & Qualities",
+  "word": "optimistic",
+  "phonetic": "/ˌɒp.tɪˈmɪs.tɪk/",
+  "form": "Adjective",
+  "forms": "N: Optimism · Opp: Pessimistic",
+  "def": "Hopeful and confident about the future.",
+  "translation": "Lạc quan",
+  "example": "She is optimistic that she will pass the entrance exam."
+ },
+ {
+  "topic": "Attitudes & Qualities",
+  "word": "pessimistic",
+  "phonetic": "/ˌpes.ɪˈmɪs.tɪk/",
+  "form": "Adjective",
+  "forms": "N: Pessimism · Opp: Optimistic",
+  "def": "Expecting the worst to happen.",
+  "translation": "Bi quan",
+  "example": "He felt pessimistic about his chances of winning the scholarship."
+ },
+ {
+  "topic": "Attitudes & Qualities",
+  "word": "biased",
+  "phonetic": "/ˈbaɪ.əst/",
+  "form": "Adjective",
+  "forms": "N: Bias · Opp: Unbiased",
+  "def": "Unfairly favouring one side or opinion over another.",
+  "translation": "Thiên vị, có định kiến",
+  "example": "The article was biased towards the government's point of view."
+ },
+ {
+  "topic": "Attitudes & Qualities",
+  "word": "prejudiced",
+  "phonetic": "/ˈpredʒ.ə.dɪst/",
+  "form": "Adjective",
+  "forms": "N: Prejudice",
+  "def": "Having an unreasonable opinion formed without knowing the facts.",
+  "translation": "Có thành kiến",
+  "example": "It is unfair to be prejudiced against people from other cultures."
+ },
+ {
+  "topic": "Attitudes & Qualities",
+  "word": "dubious",
+  "phonetic": "/ˈdjuː.bi.əs/",
+  "form": "Adjective",
+  "forms": "Adv: Dubiously",
+  "def": "Doubtful or not to be trusted.",
+  "translation": "Đáng ngờ, nghi ngờ",
+  "example": "I'm dubious about the claim that one pill cures every illness."
+ },
+ {
+  "topic": "Attitudes & Qualities",
+  "word": "cynical",
+  "phonetic": "/ˈsɪn.ɪ.kəl/",
+  "form": "Adjective",
+  "forms": "N: Cynicism · Adv: Cynically",
+  "def": "Believing that people are motivated only by self-interest.",
+  "translation": "Hoài nghi, yếm thế",
+  "example": "After years in politics, he had become cynical about everyone's motives."
+ },
+ {
+  "topic": "Attitudes & Qualities",
+  "word": "naive",
+  "phonetic": "/naɪˈiːv/",
+  "form": "Adjective",
+  "forms": "N: Naivety",
+  "def": "Lacking experience, and too ready to trust or believe.",
+  "translation": "Ngây thơ, cả tin",
+  "example": "It was naive of her to believe every advertisement she saw."
+ },
+ {
+  "topic": "Attitudes & Qualities",
+  "word": "sceptical",
+  "phonetic": "/ˈskep.tɪ.kəl/",
+  "form": "Adjective",
+  "forms": "N: Scepticism · US: Skeptical",
+  "def": "Not easily convinced; doubting that something is true.",
+  "translation": "Hoài nghi, hay nghi ngờ",
+  "example": "Scientists remain sceptical about the miracle diet."
+ },
+ {
+  "topic": "Attitudes & Qualities",
+  "word": "ingenious",
+  "phonetic": "/ɪnˈdʒiː.ni.əs/",
+  "form": "Adjective",
+  "forms": "N: Ingenuity",
+  "def": "Clever, original and inventive.",
+  "translation": "Khéo léo, tài tình",
+  "example": "She came up with an ingenious solution to the problem."
+ },
+ {
+  "topic": "Attitudes & Qualities",
+  "word": "plausible",
+  "phonetic": "/ˈplɔː.zə.bəl/",
+  "form": "Adjective",
+  "forms": "Opp: Implausible · Adv: Plausibly",
+  "def": "Seeming reasonable or likely to be true.",
+  "translation": "Hợp lý, có vẻ đáng tin",
+  "example": "His excuse sounded plausible, but it was a lie."
+ },
+ {
+  "topic": "Attitudes & Qualities",
+  "word": "baffle",
+  "phonetic": "/ˈbæf.əl/",
+  "form": "Verb",
+  "forms": "Adj: Baffling · Baffled",
+  "def": "Confuse someone so that they cannot understand or explain something.",
+  "translation": "Làm bối rối, gây khó hiểu",
+  "example": "The maths problem baffled even the best students."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "discriminate",
+  "phonetic": "/dɪˈskrɪm.ɪ.neɪt/",
+  "form": "Verb",
+  "forms": "N: Discrimination",
+  "def": "Treat people unfairly because of their group; or recognise a difference.",
+  "translation": "Phân biệt đối xử; phân biệt",
+  "example": "It is illegal to discriminate against job applicants because of age."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "assess",
+  "phonetic": "/əˈses/",
+  "form": "Verb",
+  "forms": "N: Assessment",
+  "def": "Judge or decide the quality, value or amount of something.",
+  "translation": "Đánh giá",
+  "example": "Teachers assess students' progress through regular tests."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "assume",
+  "phonetic": "/əˈsjuːm/",
+  "form": "Verb",
+  "forms": "N: Assumption",
+  "def": "Accept something as true without proof.",
+  "translation": "Cho rằng, giả định",
+  "example": "Don't assume that everyone shares your opinion."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "justify",
+  "phonetic": "/ˈdʒʌs.tɪ.faɪ/",
+  "form": "Verb",
+  "forms": "N: Justification",
+  "def": "Show that a decision or action is right or reasonable.",
+  "translation": "Biện minh, chứng minh là đúng",
+  "example": "Nothing can justify cheating in an exam."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "speculate",
+  "phonetic": "/ˈspek.jə.leɪt/",
+  "form": "Verb",
+  "forms": "N: Speculation",
+  "def": "Form a theory or guess without full evidence.",
+  "translation": "Suy đoán",
+  "example": "Journalists speculated about the reasons for his sudden resignation."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "deduce",
+  "phonetic": "/dɪˈdjuːs/",
+  "form": "Verb",
+  "forms": "N: Deduction",
+  "def": "Reach a conclusion by logical reasoning from known facts.",
+  "translation": "Suy ra, suy luận",
+  "example": "From the muddy footprints, the detective deduced who had entered."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "presume",
+  "phonetic": "/prɪˈzjuːm/",
+  "form": "Verb",
+  "forms": "N: Presumption",
+  "def": "Suppose that something is true because it is very likely.",
+  "translation": "Cho là, đoán chừng",
+  "example": "I presume you've already read the instructions."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "contemplate",
+  "phonetic": "/ˈkɒn.təm.pleɪt/",
+  "form": "Verb",
+  "forms": "N: Contemplation",
+  "def": "Think deeply about something, or consider doing it.",
+  "translation": "Suy ngẫm, cân nhắc",
+  "example": "He is contemplating studying abroad next year."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "deliberate",
+  "phonetic": "/dɪˈlɪb.ər.eɪt/",
+  "form": "Verb",
+  "forms": "N: Deliberation · Adj: Deliberate /dɪˈlɪb.ər.ət/ (on purpose)",
+  "def": "Think about something carefully before making a decision.",
+  "translation": "Cân nhắc kỹ lưỡng, bàn bạc",
+  "example": "The jury deliberated for six hours before reaching a verdict."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "grasp",
+  "phonetic": "/ɡrɑːsp/",
+  "form": "Verb / Noun",
+  "forms": "N: Grasp",
+  "def": "Understand something fully, especially something difficult.",
+  "translation": "Nắm bắt, hiểu thấu",
+  "example": "Many students struggle to grasp the concept of infinity."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "gather",
+  "phonetic": "/ˈɡæð.ər/",
+  "form": "Verb",
+  "forms": "N: Gathering",
+  "def": "(Informal) Understand or conclude from what you have heard.",
+  "translation": "Hiểu ra, suy ra",
+  "example": "I gather you didn't enjoy the film."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "ponder",
+  "phonetic": "/ˈpɒn.dər/",
+  "form": "Verb",
+  "forms": "Syn: Mull over",
+  "def": "Think about something carefully for a long time.",
+  "translation": "Cân nhắc, trầm ngâm suy nghĩ",
+  "example": "She pondered over which university to apply to."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "reckon",
+  "phonetic": "/ˈrek.ən/",
+  "form": "Verb",
+  "forms": "N: Reckoning",
+  "def": "(Informal) Think or suppose.",
+  "translation": "Nghĩ rằng, đoán",
+  "example": "I reckon it's going to rain this afternoon."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "hunch",
+  "phonetic": "/hʌntʃ/",
+  "form": "Noun",
+  "forms": "Syn: Gut feeling",
+  "def": "A feeling that something is true without definite proof.",
+  "translation": "Linh cảm",
+  "example": "I have a hunch that she'll accept the offer."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "guesswork",
+  "phonetic": "/ˈɡes.wɜːk/",
+  "form": "Noun",
+  "forms": "V: Guess",
+  "def": "Making estimates without enough information.",
+  "translation": "Sự phỏng đoán",
+  "example": "The exact figures were pure guesswork."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "intuition",
+  "phonetic": "/ˌɪn.tjuˈɪʃ.ən/",
+  "form": "Noun",
+  "forms": "Adj: Intuitive",
+  "def": "The ability to understand something instantly, without conscious reasoning.",
+  "translation": "Trực giác",
+  "example": "Her intuition told her something was wrong."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "notion",
+  "phonetic": "/ˈnəʊ.ʃən/",
+  "form": "Noun",
+  "forms": "Syn: Concept · Idea",
+  "def": "A belief or general idea about something.",
+  "translation": "Quan niệm, khái niệm",
+  "example": "He has a strange notion that money grows on trees."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "ideology",
+  "phonetic": "/ˌaɪ.diˈɒl.ə.dʒi/",
+  "form": "Noun",
+  "forms": "Adj: Ideological",
+  "def": "A system of ideas and beliefs, especially in politics or economics.",
+  "translation": "Hệ tư tưởng",
+  "example": "The party's ideology is based on equality and fairness."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "dilemma",
+  "phonetic": "/dɪˈlem.ə/",
+  "form": "Noun",
+  "forms": "Syn: Quandary",
+  "def": "A difficult situation in which you must choose between two options.",
+  "translation": "Tình thế khó xử",
+  "example": "She faced a dilemma: follow her passion or earn more money."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "paradox",
+  "phonetic": "/ˈpær.ə.dɒks/",
+  "form": "Noun",
+  "forms": "Adj: Paradoxical",
+  "def": "A situation or statement that seems contradictory but may be true.",
+  "translation": "Nghịch lý",
+  "example": "It's a paradox that the more choices we have, the less satisfied we feel."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "inspiration",
+  "phonetic": "/ˌɪn.spɪˈreɪ.ʃən/",
+  "form": "Noun",
+  "forms": "V: Inspire · Adj: Inspiring",
+  "def": "A sudden good idea, or something that motivates you.",
+  "translation": "Cảm hứng",
+  "example": "The poet found inspiration in the mountains."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "genius",
+  "phonetic": "/ˈdʒiː.ni.əs/",
+  "form": "Noun",
+  "forms": "Pl: Geniuses",
+  "def": "An exceptionally intelligent or talented person, or such ability.",
+  "translation": "Thiên tài",
+  "example": "Einstein is widely regarded as a scientific genius."
+ },
+ {
+  "topic": "Thinking & Ideas",
+  "word": "query",
+  "phonetic": "/ˈkwɪə.ri/",
+  "form": "Noun / Verb",
+  "forms": "Pl: Queries",
+  "def": "A question, especially one expressing doubt; to question.",
+  "translation": "Câu hỏi, thắc mắc",
+  "example": "If you have any queries, please ask the teacher."
+ },
+ {
+  "topic": "Learning & Study",
+  "word": "attentive",
+  "phonetic": "/əˈten.tɪv/",
+  "form": "Adjective",
+  "forms": "N: Attention · Adv: Attentively",
+  "def": "Paying close attention and listening carefully.",
+  "translation": "Chăm chú, chú ý",
+  "example": "An attentive student notices details that others miss."
+ },
+ {
+  "topic": "Learning & Study",
+  "word": "ignorant",
+  "phonetic": "/ˈɪɡ.nər.ənt/",
+  "form": "Adjective",
+  "forms": "N: Ignorance",
+  "def": "Lacking knowledge or awareness about something.",
+  "translation": "Dốt nát, thiếu hiểu biết",
+  "example": "He was ignorant of the new school rules."
+ },
+ {
+  "topic": "Learning & Study",
+  "word": "intensive",
+  "phonetic": "/ɪnˈten.sɪv/",
+  "form": "Adjective",
+  "forms": "Adv: Intensively",
+  "def": "Involving great effort or concentrated work in a short time.",
+  "translation": "Chuyên sâu, cường độ cao",
+  "example": "She took an intensive course to prepare for IELTS."
+ },
+ {
+  "topic": "Learning & Study",
+  "word": "conscientious",
+  "phonetic": "/ˌkɒn.ʃiˈen.ʃəs/",
+  "form": "Adjective",
+  "forms": "N: Conscientiousness",
+  "def": "Careful, thorough and determined to do tasks well.",
+  "translation": "Tận tâm, chu đáo",
+  "example": "A conscientious student always hands in work on time."
+ },
+ {
+  "topic": "Learning & Study",
+  "word": "cram",
+  "phonetic": "/kræm/",
+  "form": "Verb",
+  "forms": "Past: Crammed · V-ing: Cramming",
+  "def": "Study a lot of information in a short time before an exam.",
+  "translation": "Học nhồi nhét",
+  "example": "He stayed up all night cramming for the final exam."
+ },
+ {
+  "topic": "Learning & Study",
+  "word": "lecture",
+  "phonetic": "/ˈlek.tʃər/",
+  "form": "Verb / Noun",
+  "forms": "N: Lecturer",
+  "def": "To give a talk to students; to scold someone at length.",
+  "translation": "Giảng bài; thuyết giáo",
+  "example": "Professor Lee lectures on modern history every Monday."
+ },
+ {
+  "topic": "Learning & Study",
+  "word": "mock",
+  "phonetic": "/mɒk/",
+  "form": "Adjective",
+  "forms": "V: Mock (make fun of)",
+  "def": "Not real; done as practice, an imitation.",
+  "translation": "Giả, thi thử",
+  "example": "Students sit mock exams to prepare for the real thing."
+ },
+ {
+  "topic": "Learning & Study",
+  "word": "knowledgeable",
+  "phonetic": "/ˈnɒl.ɪ.dʒə.bəl/",
+  "form": "Adjective",
+  "forms": "N: Knowledge",
+  "def": "Knowing a lot, especially about a particular subject.",
+  "translation": "Hiểu biết rộng, am hiểu",
+  "example": "Our guide was very knowledgeable about local history."
+ },
+ {
+  "topic": "Learning & Study",
+  "word": "intellectual",
+  "phonetic": "/ˌɪn.təˈlek.tju.əl/",
+  "form": "Adjective / Noun",
+  "forms": "N: Intellect",
+  "def": "Relating to the mind and reasoning; (n) a highly educated thinker.",
+  "translation": "Thuộc trí tuệ; trí thức",
+  "example": "Chess is an intellectual challenge as well as a game."
+ },
+ {
+  "topic": "Learning & Study",
+  "word": "curriculum",
+  "phonetic": "/kəˈrɪk.jə.ləm/",
+  "form": "Noun",
+  "forms": "Pl: Curricula",
+  "def": "The subjects and content taught in a school or course.",
+  "translation": "Chương trình giảng dạy",
+  "example": "The new curriculum puts more emphasis on critical thinking."
+ },
+ {
+  "topic": "Learning & Study",
+  "word": "seminar",
+  "phonetic": "/ˈsem.ɪ.nɑːr/",
+  "form": "Noun",
+  "forms": "N/A",
+  "def": "A class or meeting where a small group discusses a topic.",
+  "translation": "Hội thảo chuyên đề",
+  "example": "Students present their research ideas at weekly seminars."
+ },
+ {
+  "topic": "Learning & Study",
+  "word": "tuition",
+  "phonetic": "/tjuˈɪʃ.ən/",
+  "form": "Noun",
+  "forms": "Related: Tuition fees",
+  "def": "Teaching, especially in small groups; the fee paid for it.",
+  "translation": "Việc giảng dạy; học phí",
+  "example": "She receives private tuition in mathematics."
+ },
+ {
+  "topic": "Learning & Study",
+  "word": "tutorial",
+  "phonetic": "/tjuːˈtɔː.ri.əl/",
+  "form": "Noun / Adjective",
+  "forms": "N: Tutor",
+  "def": "A lesson with a tutor for a few students; a step-by-step guide.",
+  "translation": "Buổi hướng dẫn; bài hướng dẫn",
+  "example": "Watch the online tutorial before the first class."
+ },
+ {
+  "topic": "Learning & Study",
+  "word": "plagiarize",
+  "phonetic": "/ˈpleɪ.dʒə.raɪz/",
+  "form": "Verb",
+  "forms": "N: Plagiarism · UK: Plagiarise",
+  "def": "Copy someone else's work or ideas and pass them off as your own.",
+  "translation": "Đạo văn",
+  "example": "Students who plagiarize may be expelled."
+ },
+ {
+  "topic": "Learning & Study",
+  "word": "review",
+  "phonetic": "/rɪˈvjuː/",
+  "form": "Verb / Noun",
+  "forms": "N: Reviewer",
+  "def": "Look at something again to check or evaluate it.",
+  "translation": "Xem lại, ôn lại; đánh giá",
+  "example": "Review your notes before the test."
+ },
+ {
+  "topic": "Learning & Study",
+  "word": "revise",
+  "phonetic": "/rɪˈvaɪz/",
+  "form": "Verb",
+  "forms": "N: Revision",
+  "def": "Study again for an exam; change something after reconsidering.",
+  "translation": "Ôn tập; sửa đổi",
+  "example": "I need to revise all the units before Friday."
+ },
+ {
+  "topic": "Learning & Study",
+  "word": "distance learning",
+  "phonetic": "/ˌdɪs.təns ˈlɜː.nɪŋ/",
+  "form": "Noun Phrase",
+  "forms": "Syn: E-learning",
+  "def": "Studying from home through online or postal materials.",
+  "translation": "Học từ xa",
+  "example": "Distance learning allows people to study while working."
+ },
+ {
+  "topic": "Learning & Study",
+  "word": "qualify",
+  "phonetic": "/ˈkwɒl.ɪ.faɪ/",
+  "form": "Verb",
+  "forms": "N: Qualification",
+  "def": "Gain a certificate or the right to do something.",
+  "translation": "Đủ điều kiện, đạt trình độ",
+  "example": "She qualified as a teacher last year."
+ },
+ {
+  "topic": "Phrases & Expressions",
+  "word": "take into account",
+  "phonetic": "/teɪk ˈɪn.tuː əˈkaʊnt/",
+  "form": "Phrase",
+  "forms": "Syn: Take account of",
+  "def": "Consider particular facts when making a decision.",
+  "translation": "Xem xét, tính đến",
+  "example": "The judge took the defendant's age into account."
+ },
+ {
+  "topic": "Phrases & Expressions",
+  "word": "take account of",
+  "phonetic": "/teɪk əˈkaʊnt ɒv/",
+  "form": "Phrase",
+  "forms": "Syn: Take into account",
+  "def": "Consider something when you decide or plan.",
+  "translation": "Tính đến, lưu ý đến",
+  "example": "The plan should take account of local opinions."
+ },
+ {
+  "topic": "Phrases & Expressions",
+  "word": "make a mental note",
+  "phonetic": "/meɪk ə ˈmen.təl nəʊt/",
+  "form": "Phrase",
+  "forms": "N: Mental note",
+  "def": "Make an effort to remember something without writing it down.",
+  "translation": "Ghi nhớ trong đầu",
+  "example": "I made a mental note to call her tomorrow."
+ },
+ {
+  "topic": "Phrases & Expressions",
+  "word": "put into perspective",
+  "phonetic": "/pʊt ˈɪn.tuː pəˈspek.tɪv/",
+  "form": "Phrase",
+  "forms": "N: Perspective",
+  "def": "Judge something's real importance by comparing it with other things.",
+  "translation": "Nhìn nhận đúng mức",
+  "example": "Visiting the hospital put my small problems into perspective."
+ },
+ {
+  "topic": "Phrases & Expressions",
+  "word": "make / leave an impression on sb",
+  "phonetic": "/meɪk, liːv ən ɪmˈpreʃ.ən ɒn/",
+  "form": "Phrase",
+  "forms": "N: Impression · Adj: Impressive",
+  "def": "Have a strong effect or influence on someone.",
+  "translation": "Gây ấn tượng với ai",
+  "example": "The speaker made a deep impression on the audience."
+ },
+ {
+  "topic": "Phrases & Expressions",
+  "word": "look on the bright side",
+  "phonetic": "/lʊk ɒn ðə braɪt saɪd/",
+  "form": "Idiom",
+  "forms": "Opp: Look on the dark side",
+  "def": "Think about the good aspects of a bad situation.",
+  "translation": "Nhìn vào mặt tích cực",
+  "example": "Look on the bright side: at least you learnt from your mistake."
+ },
+ {
+  "topic": "Phrases & Expressions",
+  "word": "set the record straight",
+  "phonetic": "/set ðə ˈrek.ɔːd streɪt/",
+  "form": "Idiom",
+  "forms": "N/A",
+  "def": "Correct a false belief or misunderstanding.",
+  "translation": "Đính chính, làm rõ sự thật",
+  "example": "He called a press conference to set the record straight."
+ },
+ {
+  "topic": "Phrases & Expressions",
+  "word": "make up one's mind to do sth",
+  "phonetic": "/meɪk ʌp wʌnz maɪnd tə duː/",
+  "form": "Phrase",
+  "forms": "Syn: Decide",
+  "def": "Finally decide to do something.",
+  "translation": "Quyết định làm gì",
+  "example": "She made up her mind to study medicine."
+ },
+ {
+  "topic": "Phrases & Expressions",
+  "word": "on account of",
+  "phonetic": "/ɒn əˈkaʊnt ɒv/",
+  "form": "Preposition Phrase",
+  "forms": "Syn: Because of",
+  "def": "Because of; as a result of.",
+  "translation": "Bởi vì, do",
+  "example": "The match was cancelled on account of the heavy rain."
+ },
+ {
+  "topic": "Phrases & Expressions",
+  "word": "brain",
+  "phonetic": "/breɪn/",
+  "form": "Noun",
+  "forms": "Adj: Brainy",
+  "def": "The organ in the head used for thinking; an intelligent person.",
+  "translation": "Bộ não; người thông minh",
+  "example": "The human brain can process huge amounts of information."
+ },
+ {
+  "topic": "Phrases & Expressions",
+  "word": "brainchild",
+  "phonetic": "/ˈbreɪn.tʃaɪld/",
+  "form": "Noun",
+  "forms": "N/A",
+  "def": "An original idea or invention that belongs to a person or group.",
+  "translation": "Sản phẩm trí tuệ, ý tưởng độc đáo",
+  "example": "The app was the brainchild of two university students."
+ },
+ {
+  "topic": "Phrases & Expressions",
+  "word": "brainstorm",
+  "phonetic": "/ˈbreɪn.stɔːm/",
+  "form": "Verb / Noun",
+  "forms": "N: Brainstorming",
+  "def": "Generate many ideas quickly in a group to solve a problem.",
+  "translation": "Động não, nghĩ ý tưởng",
+  "example": "We brainstormed ideas for the school festival."
+ },
+ {
+  "topic": "Phrases & Expressions",
+  "word": "brainwash",
+  "phonetic": "/ˈbreɪn.wɒʃ/",
+  "form": "Verb",
+  "forms": "N: Brainwashing",
+  "def": "Force someone to accept an idea by repeated pressure.",
+  "translation": "Tẩy não",
+  "example": "Some adverts try to brainwash children into wanting toys."
+ },
+ {
+  "topic": "Phrases & Expressions",
+  "word": "under the misapprehension that",
+  "phonetic": "/ˈʌn.də ðə ˌmɪs.æp.rɪˈhen.ʃən ðæt/",
+  "form": "Phrase",
+  "forms": "N: Misapprehension",
+  "def": "Wrongly believing something to be true.",
+  "translation": "Hiểu lầm rằng",
+  "example": "He was under the misapprehension that the exam was optional."
+ },
+ {
+  "topic": "Phrases & Expressions",
+  "word": "get to the point",
+  "phonetic": "/ɡet tə ðə pɔɪnt/",
+  "form": "Idiom",
+  "forms": "Opp: Beat around the bush",
+  "def": "Say the most important thing directly without wasting time.",
+  "translation": "Đi thẳng vào vấn đề",
+  "example": "Please get to the point; we have little time."
+ },
+ {
+  "topic": "Phrases & Expressions",
+  "word": "in view of sth",
+  "phonetic": "/ɪn vjuː ɒv/",
+  "form": "Preposition Phrase",
+  "forms": "Syn: Considering",
+  "def": "Taking something into consideration; because of.",
+  "translation": "Xét đến, do",
+  "example": "In view of the weather, the trip was postponed."
+ },
+ {
+  "topic": "Phrases & Expressions",
+  "word": "stand by",
+  "phonetic": "/stænd baɪ/",
+  "form": "Phrasal Verb",
+  "forms": "Past: Stood by",
+  "def": "Support someone, or keep to a decision or promise.",
+  "translation": "Ủng hộ, giữ vững",
+  "example": "I stand by what I said yesterday."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "principle",
+  "phonetic": "/ˈprɪn.sə.pəl/",
+  "form": "Noun",
+  "forms": "Adj: Principled",
+  "def": "A basic rule or moral belief that guides behaviour.",
+  "translation": "Nguyên tắc",
+  "example": "She refuses to cheat on principle."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "principal",
+  "phonetic": "/ˈprɪn.sə.pəl/",
+  "form": "Adjective / Noun",
+  "forms": "Adv: Principally",
+  "def": "Most important; (n) the head of a school.",
+  "translation": "Chính, chủ yếu; hiệu trưởng",
+  "example": "The principal reason for his failure was a lack of practice."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "brush up on sth",
+  "phonetic": "/brʌʃ ʌp ɒn/",
+  "form": "Phrasal Verb",
+  "forms": "Syn: Refresh",
+  "def": "Improve your knowledge of something you have partly forgotten.",
+  "translation": "Ôn lại, trau dồi lại",
+  "example": "I need to brush up on my French before the trip."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "come round to sth",
+  "phonetic": "/kʌm raʊnd tə/",
+  "form": "Phrasal Verb",
+  "forms": "Past: Came round",
+  "def": "Change your opinion and finally accept an idea.",
+  "translation": "Dần chấp nhận, thay đổi quan điểm",
+  "example": "My parents came round to the idea of my studying abroad."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "make out",
+  "phonetic": "/meɪk aʊt/",
+  "form": "Phrasal Verb",
+  "forms": "Past: Made out",
+  "def": "Understand or see something with difficulty.",
+  "translation": "Hiểu ra, nhận ra",
+  "example": "I can't make out what the sign says."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "mull over",
+  "phonetic": "/mʌl ˈəʊ.vər/",
+  "form": "Phrasal Verb",
+  "forms": "Syn: Ponder",
+  "def": "Think about something for a long time.",
+  "translation": "Cân nhắc kỹ",
+  "example": "She mulled over the job offer all weekend."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "piece together",
+  "phonetic": "/piːs təˈɡeð.ər/",
+  "form": "Phrasal Verb",
+  "forms": "N/A",
+  "def": "Gradually understand a situation by collecting small facts.",
+  "translation": "Ghép nối thông tin",
+  "example": "Police pieced together what happened from witness statements."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "swot up on sth",
+  "phonetic": "/swɒt ʌp ɒn/",
+  "form": "Phrasal Verb (UK, informal)",
+  "forms": "Syn: Cram",
+  "def": "Study something hard, especially before an exam.",
+  "translation": "Học gạo, ôn dồn",
+  "example": "He's swotting up on history for tomorrow's test."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "take in",
+  "phonetic": "/teɪk ɪn/",
+  "form": "Phrasal Verb",
+  "forms": "Past: Took in",
+  "def": "Understand and remember something fully.",
+  "translation": "Tiếp thu, thấm",
+  "example": "The lecture was so fast that I couldn't take it all in."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "puzzle out",
+  "phonetic": "/ˈpʌz.əl aʊt/",
+  "form": "Phrasal Verb",
+  "forms": "Syn: Work out",
+  "def": "Solve a difficult problem by thinking hard.",
+  "translation": "Tìm ra lời giải",
+  "example": "It took me an hour to puzzle out the answer."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "riddle",
+  "phonetic": "/ˈrɪd.əl/",
+  "form": "Noun",
+  "forms": "N/A",
+  "def": "A puzzling question or mystery that needs thought to solve.",
+  "translation": "Câu đố, điều bí ẩn",
+  "example": "Can you solve this riddle?"
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "rational",
+  "phonetic": "/ˈræʃ.ən.əl/",
+  "form": "Adjective",
+  "forms": "Opp: Irrational · N: Rationality",
+  "def": "Based on clear reason and logic rather than emotion.",
+  "translation": "Hợp lý, có lý trí",
+  "example": "A rational person weighs the evidence before deciding."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "imaginative",
+  "phonetic": "/ɪˈmædʒ.ɪ.nə.tɪv/",
+  "form": "Adjective",
+  "forms": "N: Imagination",
+  "def": "Having new, creative ideas.",
+  "translation": "Giàu trí tưởng tượng",
+  "example": "The children wrote imaginative stories about space."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "imaginary",
+  "phonetic": "/ɪˈmædʒ.ɪ.nər.i/",
+  "form": "Adjective",
+  "forms": "V: Imagine",
+  "def": "Existing only in the mind; not real.",
+  "translation": "Tưởng tượng, không có thật",
+  "example": "Many children have an imaginary friend."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "decisive",
+  "phonetic": "/dɪˈsaɪ.sɪv/",
+  "form": "Adjective",
+  "forms": "N: Decision · Opp: Indecisive",
+  "def": "Able to make decisions quickly and effectively.",
+  "translation": "Quyết đoán",
+  "example": "A decisive leader acts quickly in a crisis."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "insanity",
+  "phonetic": "/ɪnˈsæn.ə.ti/",
+  "form": "Noun",
+  "forms": "Adj: Insane · Opp: Sanity",
+  "def": "Extreme foolishness; a state of serious mental illness.",
+  "translation": "Sự điên rồ",
+  "example": "It would be insanity to drive in such a storm."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "reasoning",
+  "phonetic": "/ˈriː.zən.ɪŋ/",
+  "form": "Noun",
+  "forms": "V: Reason",
+  "def": "The process of thinking logically about something.",
+  "translation": "Lập luận, suy luận",
+  "example": "I don't understand the reasoning behind this decision."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "sound",
+  "phonetic": "/saʊnd/",
+  "form": "Adjective",
+  "forms": "Syn: Reliable",
+  "def": "Sensible, reliable and based on good judgement.",
+  "translation": "Hợp lý, vững chắc",
+  "example": "She gave me some sound advice about my career."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "opinionated",
+  "phonetic": "/əˈpɪn.jə.neɪ.tɪd/",
+  "form": "Adjective",
+  "forms": "N: Opinion",
+  "def": "Having strong opinions and refusing to consider others.",
+  "translation": "Cứng đầu, cố chấp ý kiến",
+  "example": "He is too opinionated to listen to other people."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "undoubtedly",
+  "phonetic": "/ʌnˈdaʊ.tɪd.li/",
+  "form": "Adverb",
+  "forms": "Adj: Undoubted",
+  "def": "Without any doubt; certainly.",
+  "translation": "Chắc chắn, không còn nghi ngờ",
+  "example": "She is undoubtedly the brightest student in the class."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "rhetoric",
+  "phonetic": "/ˈret.ər.ɪk/",
+  "form": "Noun",
+  "forms": "Adj: Rhetorical",
+  "def": "The art of speaking or writing persuasively; showy, empty language.",
+  "translation": "Thuật hùng biện",
+  "example": "The politician's rhetoric impressed the crowd."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "conviction",
+  "phonetic": "/kənˈvɪk.ʃən/",
+  "form": "Noun (belief)",
+  "forms": "V: Convince",
+  "def": "A strong belief or opinion.",
+  "translation": "Niềm tin vững chắc",
+  "example": "She spoke with great conviction about climate change."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "conviction",
+  "phonetic": "/kənˈvɪk.ʃən/",
+  "form": "Noun (law)",
+  "forms": "V: Convict",
+  "def": "A formal decision in court that someone is guilty of a crime.",
+  "translation": "Sự buộc tội, bản án",
+  "example": "The evidence led to his conviction for fraud."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "inexplicable",
+  "phonetic": "/ˌɪn.ɪkˈsplɪk.ə.bəl/",
+  "form": "Adjective",
+  "forms": "V: Explain",
+  "def": "Impossible to explain or understand.",
+  "translation": "Không thể giải thích",
+  "example": "The sudden disappearance remains inexplicable."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "disbelief",
+  "phonetic": "/ˌdɪs.bɪˈliːf/",
+  "form": "Noun",
+  "forms": "V: Disbelieve",
+  "def": "The feeling of being unable to believe something.",
+  "translation": "Sự không tin, sự ngờ vực",
+  "example": "She stared at the result in disbelief."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "nonsense",
+  "phonetic": "/ˈnɒn.səns/",
+  "form": "Noun",
+  "forms": "Adj: Nonsensical",
+  "def": "Words or ideas that make no sense or are untrue.",
+  "translation": "Điều vô lý",
+  "example": "Don't talk nonsense; it's not true."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "figure out",
+  "phonetic": "/ˈfɪɡ.ər aʊt/",
+  "form": "Phrasal Verb",
+  "forms": "Syn: Work out",
+  "def": "Understand or find the answer to something.",
+  "translation": "Hiểu ra, tìm ra",
+  "example": "I can't figure out how this machine works."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "capitalism",
+  "phonetic": "/ˈkæp.ɪ.təl.ɪ.zəm/",
+  "form": "Noun",
+  "forms": "Adj: Capitalist",
+  "def": "An economic system where businesses are privately owned for profit.",
+  "translation": "Chủ nghĩa tư bản",
+  "example": "Capitalism relies on competition between companies."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "calligraphy",
+  "phonetic": "/kəˈlɪɡ.rə.fi/",
+  "form": "Noun",
+  "forms": "N: Calligrapher",
+  "def": "The art of beautiful decorative handwriting.",
+  "translation": "Thư pháp",
+  "example": "Vietnamese calligraphy is often displayed during Tet."
+ },
+ {
+  "topic": "Phrasal Verbs & More Words",
+  "word": "overhaul",
+  "phonetic": "/ˌəʊ.vəˈhɔːl/",
+  "form": "Verb / Noun",
+  "forms": "Syn: Reform",
+  "def": "Examine and improve a system thoroughly; a complete change.",
+  "translation": "Cải tổ, đại tu",
+  "example": "The government plans to overhaul the education system."
+ }
+];
+    const topicLabels = {"Attitudes & Qualities": "Attitudes & Qualities", "Thinking & Ideas": "Thinking & Ideas", "Learning & Study": "Learning & Study", "Phrases & Expressions": "Phrases & Expressions", "Phrasal Verbs & More Words": "Phrasal Verbs & More Words"};
+    (function buildFilters(){
+        const box = document.getElementById("topic-filters");
+        box.innerHTML = '<button class="filter-btn active" data-t="all">All Terms</button>' + Object.keys(topicLabels).map(t=>`<button class="filter-btn" data-t="${t}">${topicLabels[t]}</button>`).join("");
+        box.querySelectorAll(".filter-btn").forEach(b=>b.addEventListener("click",()=>filterTopic(b.dataset.t,b)));
+    })();
+
+    function renderGrid() {
+        const grid = document.getElementById('grid-view');
+        grid.innerHTML = '';
+        vocabBank.forEach(item => {
+            const article = document.createElement('article');
+            article.className = 'vocab-card';
+            article.setAttribute('data-topic', item.topic);
+            
+            // Format forms clearly
+            let formsDisplay = `
+                <div class="structure-container">
+                    <span class="structure-label">Grammar & Word Family</span>
+                    <div class="structure-tags">
+                        <span class="structure-tag" style="background: var(--primary); color: white;">${item.form}</span>
+                        <span class="structure-tag">${item.forms}</span>
+                    </div>
+                </div>
+            `;
+            
+            article.innerHTML = `
+                <div class="word-header">
+                    <div class="word-main">
+                        <span class="word">${item.word}</span>
+                        <button class="audio-btn" onclick="playAudio(this.dataset.w)" data-w="${item.word}" title="Listen to pronunciation">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                        </button>
+                    </div>
+                    <div class="meta-info">
+                        <span class="phonetic">${item.phonetic}</span>
+                    </div>
+                </div>
+                ${formsDisplay}
+                <span class="topic-tag">${item.topic}</span>
+                <p class="definition"><strong>Meaning:</strong> ${item.def}</p>
+                <p class="translation"><strong>Vietnamese:</strong> ${item.translation}</p>
+                
+                <div class="example-box">
+                    <span>Usage Example</span>
+                    <span class="example-text" style="text-transform: none; letter-spacing: normal;">"${item.example}"</span>
+                </div>
+            `;
+            grid.appendChild(article);
+        });
+    }
+
+    // Initialize Grid
+    renderGrid();
+
+    let voices = [];
+    if ('speechSynthesis' in window) {
+        voices = window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => {
+            voices = window.speechSynthesis.getVoices();
+        };
+    }
+
+    function playAudio(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-GB';
+            utterance.rate = 0.9;
+            
+            // Try to find a female voice profile
+            let femaleVoice = voices.find(voice => 
+                voice.name.includes('Female') || 
+                voice.name.includes('Samantha') || 
+                voice.name.includes('Victoria') || 
+                voice.name.includes('Zira') ||
+                voice.name.includes('Karen') ||
+                voice.name.includes('Tessa') ||
+                voice.name.includes('Fiona') ||
+                voice.name.includes('Moira') ||
+                voice.name.includes('Veena')
+            );
+            
+            // Fallback to any en-GB voice that isn't explicitly male
+            if (!femaleVoice) {
+                femaleVoice = voices.find(voice => voice.lang.includes('en-GB') && !voice.name.includes('Male'));
+            }
+            
+            if (femaleVoice) {
+                utterance.voice = femaleVoice;
+            } else {
+                utterance.pitch = 1.3; 
+            }
+
+            window.speechSynthesis.speak(utterance);
+        } else {
+            console.warn("Speech synthesis not supported in this browser.");
+        }
+    }
+
+    function playAudioFromCard(event) {
+        event.stopPropagation();
+        const word = document.getElementById('fc-word').textContent;
+        playAudio(word);
+    }
+
+    let currentTopic = 'all';
+
+    function filterTopic(topicName, btn) {
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => btn.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        currentTopic = topicName;
+        applyFilters();
+    }
+
+    function applyFilters() {
+        const query = document.getElementById('search-input').value.toLowerCase();
+        const allCards = document.querySelectorAll('.vocab-card');
+        
+        allCards.forEach(card => {
+            const word = card.querySelector('.word').textContent.toLowerCase();
+            const translation = card.querySelector('.translation').textContent.toLowerCase();
+            const topic = card.getAttribute('data-topic');
+            
+            const matchesTopic = (currentTopic === 'all' || topic === currentTopic);
+            const matchesSearch = (word.includes(query) || translation.includes(query));
+            
+            if (matchesTopic && matchesSearch) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+
+        if (document.getElementById('flashcard-view').style.display === 'flex') {
+             extractDataFromGrid();
+             currentCardIndex = 0;
+             updateFlashcardUI();
+        }
+    }
+
+    function switchView(viewName) {
+        const gridView = document.getElementById('grid-view');
+        const flashcardView = document.getElementById('flashcard-view');
+        const btnGrid = document.getElementById('btn-grid');
+        const btnFlashcards = document.getElementById('btn-flashcards');
+
+        if (viewName === 'grid') {
+            gridView.style.display = 'grid';
+            flashcardView.style.display = 'none';
+            btnGrid.classList.add('active');
+            btnFlashcards.classList.remove('active');
+        } else {
+            gridView.style.display = 'none';
+            flashcardView.style.display = 'flex';
+            btnFlashcards.classList.add('active');
+            btnGrid.classList.remove('active');
+            
+            applyFilters();
+        }
+    }
+
+    let flashcardData = [];
+    let currentCardIndex = 0;
+    const flashcardScene = document.getElementById('flashcard-scene');
+
+    function extractDataFromGrid() {
+        flashcardData = [];
+        const query = document.getElementById('search-input').value.toLowerCase();
+        vocabBank.forEach(item => {
+            const matchesTopic = (currentTopic === 'all' || item.topic === currentTopic);
+            const matchesSearch = item.word.toLowerCase().includes(query) || item.translation.toLowerCase().includes(query);
+            
+            if (matchesTopic && matchesSearch) {
+                flashcardData.push(item);
+            }
+        });
+    }
+
+    function updateFlashcardUI() {
+        if (flashcardData.length === 0) {
+            document.getElementById('fc-word').textContent = "No matches";
+            document.getElementById('fc-phonetic').textContent = "";
+            document.getElementById('fc-topic').textContent = "Try adjusting your search";
+            document.getElementById('fc-forms-container').innerHTML = "";
+            document.getElementById('fc-definition').textContent = "Could not find any vocabulary matching your search and filter criteria.";
+            document.getElementById('fc-translation').textContent = "";
+            document.getElementById('fc-example-container').innerHTML = "";
+            document.getElementById('fc-counter').textContent = "0 / 0";
+            document.getElementById('fc-prev').disabled = true;
+            document.getElementById('fc-next').disabled = true;
+            return;
+        }
+        
+        const data = flashcardData[currentCardIndex];
+        
+        flashcardScene.classList.remove('is-flipped');
+        
+        setTimeout(() => {
+            document.getElementById('fc-word').textContent = data.word;
+            document.getElementById('fc-phonetic').textContent = data.phonetic;
+            document.getElementById('fc-topic').textContent = data.topic;
+            
+            document.getElementById('fc-forms-container').innerHTML = `
+                <div class="structure-container" style="width: 85%; margin-top: 1rem; margin-bottom: 0;">
+                    <span class="structure-label">Grammar & Word Family</span>
+                    <div class="structure-tags" style="justify-content: center;">
+                        <span class="structure-tag" style="background: var(--primary); color: white;">${data.form}</span>
+                        <span class="structure-tag">${data.forms}</span>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('fc-definition').textContent = data.def;
+            document.getElementById('fc-translation').textContent = data.translation;
+            
+            const examplesHTML = `
+                <div class="example-box" style="margin-bottom: 0.5rem;">
+                    <span style="color: var(--accent);">Usage Example</span>
+                    <span class="example-text" style="text-transform: none; letter-spacing: normal;">"${data.example}"</span>
+                </div>
+            `;
+            document.getElementById('fc-example-container').innerHTML = examplesHTML;
+            
+            document.getElementById('fc-counter').textContent = `${currentCardIndex + 1} / ${flashcardData.length}`;
+            
+            document.getElementById('fc-prev').disabled = currentCardIndex === 0;
+            document.getElementById('fc-next').disabled = currentCardIndex === flashcardData.length - 1;
+        }, 150);
+    }
+
+    function flipCard() { flashcardScene.classList.toggle('is-flipped'); }
+    function nextCard() { if (currentCardIndex < flashcardData.length - 1) { currentCardIndex++; updateFlashcardUI(); } }
+    function prevCard() { if (currentCardIndex > 0) { currentCardIndex--; updateFlashcardUI(); } }
+    
+    function shuffleCards() {
+        for (let i = flashcardData.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [flashcardData[i], flashcardData[j]] = [flashcardData[j], flashcardData[i]];
+        }
+        currentCardIndex = 0;
+        updateFlashcardUI();
+    }
+</script>
+</body>
+</html>
